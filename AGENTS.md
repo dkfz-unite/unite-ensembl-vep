@@ -17,3 +17,15 @@ relevant project documentation maintained in
    More specific instructions here supplement the shared guidance.
 
 Keep common rules in `.github`; keep component details in this repository.
+
+## Build
+
+The project targets .NET 11 (`net11.0`). The Dockerfile publishes it
+self-contained with the `sdk:11.0` image (`RID` build argument, `linux-x64` or
+`linux-arm64`) and copies it onto the `ensemblorg/ensembl-vep` image, so no
+ASP.NET runtime image is involved; the VEP image (Ubuntu 22.04) only has to
+meet .NET's native requirements. Local builds need the .NET 11 SDK:
+
+```sh
+dotnet build Ensembl.Vep.slnx
+```

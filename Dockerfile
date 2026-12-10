@@ -5,7 +5,7 @@ ENV ASPNETCORE_hostBuilder:reloadConfigOnChange=false
 EXPOSE 80
 EXPOSE 443
 
-FROM mcr.microsoft.com/dotnet/sdk:9.0 as publish
+FROM mcr.microsoft.com/dotnet/sdk:11.0 as publish
 ARG RID=linux-x64
 WORKDIR /src
 COPY . .
